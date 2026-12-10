@@ -45,7 +45,6 @@
   let lastAnswer = "";
   let audioEl = null;
   let audioUrl = null;
-  let unlockEl = null;
   let speakActive = false;
   let wakePlayback = null;
   let playbackWatchdog = null;
@@ -262,12 +261,14 @@
     }
   }
 
+  const SILENT_WAV = "data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
+
   function unlockAudio() {
-    if (unlockEl) return;
+    if (audioEl) return;
     try {
-      unlockEl = new Audio("data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==");
-      unlockEl.muted = true;
-      unlockEl.play().catch(() => {});
+      audioEl = new Audio(SILENT_WAV);
+      audioEl.muted = true;
+      audioEl.play().catch(() => {});
     } catch (e) {}
   }
 
@@ -301,8 +302,8 @@
       setStatus("ต้องเชื่อม Pollinations ก่อนฟังเสียง", "error");
       return;
     }
-    unlockAudio();
     stopSpeaking();
+    unlockAudio();
     speakActive = true;
     const chunks = splitChunks(text, 450);
     setBusy(true);
@@ -327,8 +328,14 @@
         const blob = await res.blob();
         if (!speakActive) return;
         audioUrl = URL.createObjectURL(blob);
-        audioEl = new Audio(audioUrl);
-        await audioEl.play();
+        if (!audioEl) {
+          audioEl = new Audio(audioUrl);
+          await audioEl.play();
+        } else {
+          audioEl.src = audioUrl;
+          audioEl.muted = false;
+          await audioEl.play();
+        }
         if (!speakActive) return;
         el.speakRecipe.hidden = true;
         el.stopSpeak.hidden = false;
