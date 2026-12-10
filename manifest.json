@@ -1,0 +1,17 @@
+{
+  "name": "PanLens — ชี้กล้อง ได้สูตรทำอาหาร",
+  "short_name": "PanLens",
+  "description": "ชี้กล้องที่อาหารหรือวัตถุดิบ แล้วได้สูตรทำและฟังวิธีทำ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6efe3",
+  "theme_color": "#f6efe3",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
