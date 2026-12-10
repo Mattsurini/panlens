@@ -1,5 +1,7 @@
 # PanLens — ชี้กล้อง ได้สูตรทำอาหาร
 
+[![Made with pollinations.ai](https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg)](https://pollinations.ai/?ref=badge)
+
 PanLens is a mobile-first web app that reads what your camera sees and turns it into a
 cooking recipe, then reads the steps aloud so your hands stay busy. Point it at a dish,
 a plate, or your ingredients; it suggests a recipe you can make with what is in front of you.
