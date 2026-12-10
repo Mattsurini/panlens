@@ -308,7 +308,7 @@
     stopSpeaking();
     unlockAudio();
     speakActive = true;
-    const chunks = splitChunks(text, 450);
+    const chunks = splitChunks(text, 150);
     setBusy(true);
     try {
       for (let i = 0; i < chunks.length; i++) {
