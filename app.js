@@ -45,6 +45,7 @@
   let lastAnswer = "";
   let audioEl = null;
   let audioUrl = null;
+  let unlockEl = null;
   let speakActive = false;
   let wakePlayback = null;
   let playbackWatchdog = null;
@@ -261,6 +262,15 @@
     }
   }
 
+  function unlockAudio() {
+    if (unlockEl) return;
+    try {
+      unlockEl = new Audio("data:audio/wav;base64,UklGRmQBAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==");
+      unlockEl.muted = true;
+      unlockEl.play().catch(() => {});
+    } catch (e) {}
+  }
+
   function stopSpeaking() {
     speakActive = false;
     if (playbackWatchdog) {
@@ -291,6 +301,7 @@
       setStatus("ต้องเชื่อม Pollinations ก่อนฟังเสียง", "error");
       return;
     }
+    unlockAudio();
     stopSpeaking();
     speakActive = true;
     const chunks = splitChunks(text, 450);
