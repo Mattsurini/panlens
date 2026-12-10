@@ -267,6 +267,8 @@
     if (audioEl) return;
     try {
       audioEl = new Audio(SILENT_WAV);
+      audioEl.style.display = "none";
+      document.body.appendChild(audioEl);
       audioEl.muted = true;
       audioEl.play().catch(() => {});
     } catch (e) {}
@@ -286,6 +288,7 @@
     if (audioEl) {
       audioEl.pause();
       audioEl.src = "";
+      audioEl.remove();
       audioEl = null;
     }
     if (audioUrl) {
@@ -330,6 +333,8 @@
         audioUrl = URL.createObjectURL(blob);
         if (!audioEl) {
           audioEl = new Audio(audioUrl);
+          audioEl.style.display = "none";
+          document.body.appendChild(audioEl);
           await audioEl.play();
         } else {
           audioEl.src = audioUrl;
